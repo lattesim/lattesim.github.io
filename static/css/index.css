@@ -104,7 +104,7 @@ strong { color: var(--strong); font-weight: 700; }
 }
 .publication-logos img { width: auto; }
 .publication-logos .is-cambridge { height: 42px; }
-.publication-logos .is-pku { height: 54px; }
+.publication-logos .is-pku { height: 52px; }
 .publication-logos .is-nvidia { height: 30px; }
 .publication-logos .is-galway { height: 58px; }
 
@@ -412,7 +412,7 @@ strong { color: var(--strong); font-weight: 700; }
   .publication-title { font-size: 2rem; }
   .publication-logos { gap: 1rem 1.75rem; }
   .publication-logos .is-cambridge { height: 32px; }
-  .publication-logos .is-pku { height: 42px; }
+  .publication-logos .is-pku { height: 40px; }
   .publication-logos .is-nvidia { height: 23px; }
   .publication-logos .is-galway { height: 44px; }
   .subtitle { font-size: 1.25rem; }
