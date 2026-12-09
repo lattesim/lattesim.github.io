@@ -165,7 +165,7 @@ strong { color: var(--strong); font-weight: 700; }
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.75rem;
-  margin: 0 auto;
+  margin: 1.5rem auto 0;
   padding-left: 1.75rem;
 }
 .teaser-grid figure { margin: 0; }
@@ -271,6 +271,8 @@ strong { color: var(--strong); font-weight: 700; }
   text-align: center;
   text-wrap: pretty;
 }
+.caption strong { color: var(--strong); font-weight: 600; }
+.caption.is-long { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }  /* a paper caption in full */
 
 /* ------------------------------------------------------------ tile grids */
 

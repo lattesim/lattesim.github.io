@@ -94,49 +94,11 @@
           interactions, it generalizes to <strong>novel, long-horizon pouring sequences</strong>.
         </h2>
 
-        <div class="teaser-grid">
-          <figure>
-            <div class="teaser-clip">
-              <video data-inview autoplay muted loop playsinline preload="metadata" width="415" height="572"
-                poster="static/videos/teaser_solid_heart.jpg" src="static/videos/teaser_solid_heart.mp4"
-                aria-label="Solid Heart: the recorded pour above, LatteSim rendered from the same camera below"></video>
-              <span class="row-label is-real" aria-hidden="true">Real</span>
-              <span class="row-label is-ours" aria-hidden="true">LatteSim</span>
-            </div>
-            <figcaption>Solid Heart</figcaption>
-          </figure>
-          <figure>
-            <div class="teaser-clip">
-              <video data-inview autoplay muted loop playsinline preload="metadata" width="415" height="572"
-                poster="static/videos/teaser_stacked_tulip.jpg" src="static/videos/teaser_stacked_tulip.mp4"
-                aria-label="Stacked Tulip: the recorded pour above, LatteSim rendered from the same camera below"></video>
-              <span class="row-label is-real" aria-hidden="true">Real</span>
-              <span class="row-label is-ours" aria-hidden="true">LatteSim</span>
-            </div>
-            <figcaption>Stacked Tulip</figcaption>
-          </figure>
-          <figure>
-            <div class="teaser-clip">
-              <video data-inview autoplay muted loop playsinline preload="metadata" width="415" height="572"
-                poster="static/videos/teaser_layered_heart.jpg" src="static/videos/teaser_layered_heart.mp4"
-                aria-label="Layered Heart: the recorded pour above, LatteSim rendered from the same camera below"></video>
-              <span class="row-label is-real" aria-hidden="true">Real</span>
-              <span class="row-label is-ours" aria-hidden="true">LatteSim</span>
-            </div>
-            <figcaption>Layered Heart</figcaption>
-          </figure>
-          <figure>
-            <div class="teaser-clip">
-              <video data-inview autoplay muted loop playsinline preload="metadata" width="415" height="572"
-                poster="static/videos/teaser_swan.jpg" src="static/videos/teaser_swan.mp4"
-                aria-label="Swan: the recorded pour above, LatteSim rendered from the same camera below"></video>
-              <span class="row-label is-real" aria-hidden="true">Real</span>
-              <span class="row-label is-ours" aria-hidden="true">LatteSim</span>
-            </div>
-            <figcaption>Swan</figcaption>
-          </figure>
-        </div>
-        <p class="caption">Real time. Top: the recorded pour. Bottom: LatteSim's prediction, rendered from the same camera.</p>
+        <figure class="media" id="video">
+          <video data-inview autoplay muted loop playsinline controls preload="metadata" width="1920" height="1080"
+            poster="static/videos/overview.jpg" src="static/videos/overview.mp4"
+            aria-label="Overview video of LatteSim"></video>
+        </figure>
       </div>
     </section>
 
@@ -167,34 +129,29 @@
             action-conditioned physical models to novel actions, beyond reproducing observed dynamics.
           </p>
         </div>
-
-        <h2 class="section-title" id="video">Video</h2>
-        <figure class="media">
-          <video controls playsinline preload="metadata" width="1920" height="1080"
-            poster="static/videos/overview.jpg" src="static/videos/overview.mp4"></video>
-        </figure>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
         <h2 class="section-title">Design Principles</h2>
-        <div class="content">
-          <p>
-            What principles should guide the design of a physical representation that can be calibrated from limited
-            visual observations yet reliably predict the outcomes of novel actions? We identify three:
-            <strong>physical expressiveness</strong>, modelling the essential mechanisms that link actions to observable
-            outcomes; <strong>visual calibratability</strong>, a compact parameterization whose unknowns can be
-            constrained by limited visual observations; and <strong>predictive generalizability</strong>, preserving the
-            physical regularities shared across actions, so that novel motions need no retuning.
-          </p>
-        </div>
         <figure class="media">
           <a href="static/images/teaser.webp">
             <img src="static/images/teaser.webp" width="2400" height="1540" loading="lazy" decoding="async"
               alt="Overview figure. Left: three cameras record the pitcher and the cup. Centre: a real pour and LatteSim's prediction at five instants. Right: the three physical components. Bottom: the four elementary calibration actions and the real and predicted final patterns of Solid Heart, Layered Heart, Stacked Tulip and Swan.">
           </a>
-          <figcaption class="caption">From visual evidence to predictive physics.</figcaption>
+          <figcaption class="caption is-long">
+            <strong>From Visual Evidence to Predictive Physics: Three Principles Underlying LatteSim.</strong>
+            Predicting the outcomes of novel actions requires a representation that is <strong>physically
+            expressive</strong>, capturing the essential mechanisms linking actions to outcomes; <strong>visually
+            calibratable</strong>, with a compact set of unknowns matched to the available visual evidence; and
+            <strong>predictively generalizable</strong>, encoding physical regularities shared across actions. LatteSim
+            instantiates these principles through a causal chain from measured pouring motions to visible pattern
+            evolution, coupling inertia-aware 3D pouring dynamics, conservative flow-to-surface transfer, and surface
+            hydrodynamic evolution. Real-world experiments illustrate how these principles enable action-conditioned
+            physical models to predict the consequences of novel, complex, long-horizon actions rather than merely
+            reproduce observed dynamics.
+          </figcaption>
         </figure>
       </div>
     </section>
@@ -275,24 +232,6 @@
 
     <section class="section">
       <div class="container">
-        <h2 class="section-title">Vortex Pair at the Landing Point</h2>
-        <div class="content">
-          <p>
-            The stream pushes the surface layer forward; the flow returning on both sides forms a counter-rotating
-            vortex pair that folds the spreading milk fronts inward, ring after ring. No recirculation is prescribed.
-          </p>
-        </div>
-        <figure class="media">
-          <video class="is-framed" data-inview autoplay muted loop playsinline preload="metadata" width="1100" height="540"
-            poster="static/videos/vortex_rings.jpg" src="static/videos/vortex_rings.mp4"
-            aria-label="Simulated liquid surface seen from above: the milk spreads from the landing point on the left and its fronts fold inward, ring after ring."></video>
-          <figcaption class="caption">Simulated surface, seen from above, in real time.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
         <h2 class="section-title">Calibration from Elementary Interactions</h2>
         <div class="content">
           <p>
@@ -316,36 +255,52 @@
         <div class="content">
           <p>
             With the same calibrated parameters, LatteSim predicts four novel, long-horizon pours from the measured
-            pitcher and cup motions. Each video shows the recorded cup from above (left) beside LatteSim's predicted
-            surface (right).
+            pitcher and cup motions.
           </p>
         </div>
-        <div class="duo">
+        <div class="teaser-grid">
           <figure>
-            <video data-inview autoplay muted loop playsinline controls preload="metadata" width="1100" height="540"
-              poster="static/videos/pair_solid_heart.jpg" src="static/videos/pair_solid_heart.mp4"
-              aria-label="Solid Heart: the recorded cup seen from above (left) and LatteSim's predicted surface (right)"></video>
-            <figcaption class="caption">Solid Heart</figcaption>
+            <div class="teaser-clip">
+              <video data-inview autoplay muted loop playsinline preload="metadata" width="415" height="572"
+                poster="static/videos/teaser_solid_heart.jpg" src="static/videos/teaser_solid_heart.mp4"
+                aria-label="Solid Heart: the recorded pour above, LatteSim rendered from the same camera below"></video>
+              <span class="row-label is-real" aria-hidden="true">Real</span>
+              <span class="row-label is-ours" aria-hidden="true">LatteSim</span>
+            </div>
+            <figcaption>Solid Heart</figcaption>
           </figure>
           <figure>
-            <video data-inview autoplay muted loop playsinline controls preload="metadata" width="1100" height="540"
-              poster="static/videos/pair_stacked_tulip.jpg" src="static/videos/pair_stacked_tulip.mp4"
-              aria-label="Stacked Tulip: the recorded cup seen from above (left) and LatteSim's predicted surface (right)"></video>
-            <figcaption class="caption">Stacked Tulip</figcaption>
+            <div class="teaser-clip">
+              <video data-inview autoplay muted loop playsinline preload="metadata" width="415" height="572"
+                poster="static/videos/teaser_stacked_tulip.jpg" src="static/videos/teaser_stacked_tulip.mp4"
+                aria-label="Stacked Tulip: the recorded pour above, LatteSim rendered from the same camera below"></video>
+              <span class="row-label is-real" aria-hidden="true">Real</span>
+              <span class="row-label is-ours" aria-hidden="true">LatteSim</span>
+            </div>
+            <figcaption>Stacked Tulip</figcaption>
           </figure>
           <figure>
-            <video data-inview autoplay muted loop playsinline controls preload="metadata" width="1100" height="540"
-              poster="static/videos/pair_layered_heart.jpg" src="static/videos/pair_layered_heart.mp4"
-              aria-label="Layered Heart: the recorded cup seen from above (left) and LatteSim's predicted surface (right)"></video>
-            <figcaption class="caption">Layered Heart</figcaption>
+            <div class="teaser-clip">
+              <video data-inview autoplay muted loop playsinline preload="metadata" width="415" height="572"
+                poster="static/videos/teaser_layered_heart.jpg" src="static/videos/teaser_layered_heart.mp4"
+                aria-label="Layered Heart: the recorded pour above, LatteSim rendered from the same camera below"></video>
+              <span class="row-label is-real" aria-hidden="true">Real</span>
+              <span class="row-label is-ours" aria-hidden="true">LatteSim</span>
+            </div>
+            <figcaption>Layered Heart</figcaption>
           </figure>
           <figure>
-            <video data-inview autoplay muted loop playsinline controls preload="metadata" width="1100" height="540"
-              poster="static/videos/pair_swan.jpg" src="static/videos/pair_swan.mp4"
-              aria-label="Swan: the recorded cup seen from above (left) and LatteSim's predicted surface (right)"></video>
-            <figcaption class="caption">Swan</figcaption>
+            <div class="teaser-clip">
+              <video data-inview autoplay muted loop playsinline preload="metadata" width="415" height="572"
+                poster="static/videos/teaser_swan.jpg" src="static/videos/teaser_swan.mp4"
+                aria-label="Swan: the recorded pour above, LatteSim rendered from the same camera below"></video>
+              <span class="row-label is-real" aria-hidden="true">Real</span>
+              <span class="row-label is-ours" aria-hidden="true">LatteSim</span>
+            </div>
+            <figcaption>Swan</figcaption>
           </figure>
         </div>
+        <p class="caption">Real time. Top: the recorded pour. Bottom: LatteSim's prediction, rendered from the same camera.</p>
       </div>
     </section>
 
