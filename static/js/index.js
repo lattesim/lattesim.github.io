@@ -42,6 +42,8 @@
       return;
     }
     watchManualPause(video);
+    // a clip without `loop` plays once and stays on its last frame, also after scrolling away and back
+    if (!video.loop) video.addEventListener('ended', function () { video.dataset.held = '1'; });
     whenVisible(video, 0.25, function (visible) {
       if (visible) play(video); else pause(video);
     });
