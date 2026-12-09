@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Latte of Physics: Predicting Latte Art from Novel Pouring Motions</title>
+  <meta name="description"
+    content="LatteSim is a differentiable fluid simulator that predicts the evolution of latte-art patterns from measured pouring motions, calibrated from short videos of elementary fluid interactions.">
+
+  <!-- Link previews. -->
+  <meta property="og:url" content="https://lattesim.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="A Latte of Physics: Predicting Latte Art from Novel Pouring Motions">
+  <meta property="og:description"
+    content="LatteSim predicts visible latte-art pattern evolution directly from measured pitcher and cup motions.">
+  <meta property="og:image" content="https://lattesim.github.io/static/images/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/svg+xml" href="static/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css?family=Google+Sans:400,500,700|Noto+Sans:400,400i,600,700&display=swap">
+  <link rel="stylesheet" href="static/css/index.css">
+  <script defer src="static/js/index.js"></script>
+</head>
+
+<body>
+
+  <header class="hero">
+    <div class="container">
+      <h1 class="publication-title"><span>A Latte of Physics:</span> <span>Predicting Latte Art from Novel Pouring Motions</span></h1>
+
+      <!-- AUTHORS. Numbers = affiliations, * equal contribution, † corresponding author. A name becomes a
+           link by wrapping it in <a href="https://...">...</a>. -->
+      <div class="publication-authors">
+        <span class="author-block">Haibing Wu<sup>1*</sup></span>
+        <span class="author-block">Zefeng Chen<sup>1*</sup></span>
+        <span class="author-block">Guangming Wang<sup>1&dagger;</sup></span>
+        <span class="author-block">Wanli Ma<sup>1</sup></span>
+        <span class="author-block">Rundong Yuan<sup>1</sup></span>
+        <span class="author-block">Yixiong Jing<sup>1</sup></span>
+        <span class="author-block">Hao Ni<sup>2</sup></span>
+        <span class="author-block">Rui Song<sup>3</sup></span>
+        <span class="author-block">Olaf Wysocki<sup>1</sup></span>
+        <span class="author-block">Brian Sheil<sup>4</sup></span>
+      </div>
+      <p class="publication-affiliations">
+        <span><sup>1</sup>University of Cambridge</span>
+        <span><sup>2</sup>Peking University</span>
+        <span><sup>3</sup>NVIDIA</span>
+        <span><sup>4</sup>University of Galway</span>
+      </p>
+      <p class="publication-notes"><sup>*</sup>Equal contribution &nbsp;&nbsp; <sup>&dagger;</sup>Corresponding author</p>
+
+      <div class="publication-logos">
+        <img class="is-cambridge" src="static/images/logos/cambridge.webp" width="638" height="128" alt="University of Cambridge">
+        <img class="is-pku" src="static/images/logos/pku.svg" width="146" height="146" alt="Peking University">
+        <img class="is-nvidia" src="static/images/logos/nvidia.svg" width="656" height="120" alt="NVIDIA">
+        <img class="is-galway" src="static/images/logos/galway.webp" width="448" height="212" alt="University of Galway">
+      </div>
+
+      <!-- LINKS. A pending entry becomes a link by turning its <span class="button is-pending">
+           into <a class="button" href="..."> and deleting the <small>. -->
+      <div class="publication-links">
+        <span class="button is-pending" aria-disabled="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.500V8h4.500L13 3.500zM8 12h8v1.500H8V12zm0 3.500h8V17H8v-1.500z"/></svg>
+          <span>Paper</span> <small>(coming soon)</small>
+        </span>
+        <a class="button" href="#video">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-2 5.500 7 4.500-7 4.500v-9z"/></svg>
+          <span>Video</span>
+        </a>
+        <span class="button is-pending" aria-disabled="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.700 6.300 3 12l5.700 5.700 1.400-1.400L5.800 12l4.300-4.300-1.400-1.400zm6.600 0-1.400 1.400 4.300 4.300-4.300 4.300 1.400 1.400L21 12l-5.700-5.700z"/></svg>
+          <span>Code</span> <small>(coming soon)</small>
+        </span>
+        <a class="button" href="#bibtex">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h5v5c0 3-1.500 5-4.500 6l-.700-1.600c1.700-.700 2.500-1.800 2.700-3.400H5V6zm9 0h5v5c0 3-1.500 5-4.500 6l-.700-1.600c1.700-.700 2.500-1.800 2.700-3.400H14V6z"/></svg>
+          <span>BibTeX</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="teaser" aria-label="Results at a glance">
+      <div class="container">
+        <h2 class="subtitle">
+          <strong>LatteSim</strong> predicts <strong>visible pattern evolution</strong> directly from
+          <strong>measured pitcher and cup motions</strong>. Calibrated only on short videos of elementary
+          interactions, it generalizes to <strong>novel, long-horizon pouring sequences</strong>.
+        </h2>
+
+        <div class="teaser-grid">
+          <figure>
+            <div class="teaser-clip">
+              <video data-inview autoplay muted loop playsinline preload="metadata" width="320" height="640"
+                poster="static/videos/teaser_solid_heart.jpg" src="static/videos/teaser_solid_heart.mp4"
+                aria-label="Solid Heart: recorded pour above, LatteSim prediction below"></video>
+              <span class="row-label is-real" aria-hidden="true">Real</span>
+              <span class="row-label is-ours" aria-hidden="true">LatteSim</span>
+            </div>
+            <figcaption>Solid Heart</figcaption>
+          </figure>
+          <figure>
+            <div class="teaser-clip">
+              <video data-inview autoplay muted loop playsinline preload="metadata" width="320" height="640"
+                poster="static/videos/teaser_stacked_tulip.jpg" src="static/videos/teaser_stacked_tulip.mp4"
+                aria-label="Stacked Tulip: recorded pour above, LatteSim prediction below"></video>
+              <span class="row-label is-real" aria-hidden="true">Real</span>
+              <span class="row-label is-ours" aria-hidden="true">LatteSim</span>
+            </div>
+            <figcaption>Stacked Tulip</figcaption>
+          </figure>
+          <figure>
+            <div class="teaser-clip">
+              <video data-inview autoplay muted loop playsinline preload="metadata" width="320" height="640"
+                poster="static/videos/teaser_layered_heart.jpg" src="static/videos/teaser_layered_heart.mp4"
+                aria-label="Layered Heart: recorded pour above, LatteSim prediction below"></video>
+              <span class="row-label is-real" aria-hidden="true">Real</span>
+              <span class="row-label is-ours" aria-hidden="true">LatteSim</span>
+            </div>
+            <figcaption>Layered Heart</figcaption>
+          </figure>
+          <figure>
+            <div class="teaser-clip">
+              <video data-inview autoplay muted loop playsinline preload="metadata" width="320" height="640"
+                poster="static/videos/teaser_swan.jpg" src="static/videos/teaser_swan.mp4"
+                aria-label="Swan: recorded pour above, LatteSim prediction below"></video>
+              <span class="row-label is-real" aria-hidden="true">Real</span>
+              <span class="row-label is-ours" aria-hidden="true">LatteSim</span>
+            </div>
+            <figcaption>Swan</figcaption>
+          </figure>
+        </div>
+        <p class="caption">Real time. Top: the recorded pour. Bottom: LatteSim's prediction, seen from above.</p>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="container">
+        <h2 class="section-title">Abstract</h2>
+        <div class="content">
+          <p>
+            A longstanding goal in computer vision is to build predictive models of the physical world from limited
+            visual observations. Despite remarkable progress in reproducing observed dynamics, existing vision-based
+            predictive models often struggle to predict the outcomes of novel actions, particularly when the
+            underlying physical interactions are largely unobserved and weakly constrained by visual evidence. To
+            address this gap, we propose three complementary principles for designing predictive physical
+            representations: physical expressiveness, visual calibratability, and predictive generalizability. We
+            investigate these principles through action-conditioned latte-art prediction, a compelling testbed in
+            which subtle changes in pouring actions produce markedly different surface patterns, yet the underlying
+            fluid dynamics remain largely hidden from view. We instantiate these principles in LatteSim, a
+            differentiable fluid simulator that integrates inertia-aware 3D pouring dynamics, conservative
+            flow-to-surface transfer, and surface hydrodynamic evolution to capture the essential dynamics linking
+            pouring actions to visible pattern evolution. Its surface model captures video-observable pattern
+            evolution without resolving the unobservable 3D flow inside the cup, enabling calibration from short
+            videos of elementary fluid interactions. By sharing general governing mechanisms across actions, LatteSim
+            enables prediction under novel pouring motions. Extensive real-world experiments demonstrate that LatteSim
+            generalizes to long-horizon pouring sequences that produce intricate latte-art patterns, including Solid
+            Heart, Stacked Tulip, Layered Heart, and Swan. LatteSim achieves an average SSIM of 0.757, compared with
+            0.675 for the strongest of three differentiable physics-based baseline configurations. More broadly,
+            LatteSim illustrates how the proposed design principles can enhance the generalizability of
+            action-conditioned physical models to novel actions, beyond reproducing observed dynamics.
+          </p>
+        </div>
+
+        <h2 class="section-title" id="video">Video</h2>
+        <figure class="media">
+          <video controls playsinline preload="metadata" width="1920" height="1080"
+            poster="static/videos/overview.jpg" src="static/videos/overview.mp4"></video>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Design Principles</h2>
+        <div class="content">
+          <p>
+            What principles should guide the design of a physical representation that can be calibrated from limited
+            visual observations yet reliably predict the outcomes of novel actions? We identify three:
+            <strong>physical expressiveness</strong>, modelling the essential mechanisms that link actions to observable
+            outcomes; <strong>visual calibratability</strong>, a compact parameterization whose unknowns can be
+            constrained by limited visual observations; and <strong>predictive generalizability</strong>, preserving the
+            physical regularities shared across actions, so that novel motions need no retuning.
+          </p>
+        </div>
+        <figure class="media">
+          <a href="static/images/teaser.webp">
+            <img src="static/images/teaser.webp" width="2400" height="1540" loading="lazy" decoding="async"
+              alt="Overview figure. Left: three cameras record the pitcher and the cup. Centre: a real pour and LatteSim's prediction at five instants. Right: the three physical components. Bottom: the four elementary calibration actions and the real and predicted final patterns of Solid Heart, Layered Heart, Stacked Tulip and Swan.">
+          </a>
+          <figcaption class="caption">From visual evidence to predictive physics.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Method Overview</h2>
+        <div class="content">
+          <p>
+            LatteSim links measured 6-DoF pitcher and cup motions to visible latte-art patterns through three physical
+            components. <strong>Inertia-aware pouring dynamics</strong> predicts the discharge and the stream from the
+            pitcher motion; <strong>conservative flow-to-surface transfer</strong> turns the stream into sources of
+            volume, milk and momentum; <strong>surface hydrodynamic evolution</strong> transports and spreads the
+            visible surface layer.
+          </p>
+        </div>
+        <figure class="media">
+          <a href="static/images/method.webp">
+            <img src="static/images/method.webp" width="2400" height="1076" loading="lazy" decoding="async"
+              alt="Method figure. (a) Overview: the pitcher follows a measured 6-DoF trajectory above the cup and the predicted pattern evolves over time. (b) Inertia-aware pouring dynamics inside the pitcher. (c) Conservative flow-to-surface transfer of volume and momentum, with the impact split into surface retention and penetration. (d) Surface hydrodynamic evolution with its source terms.">
+          </a>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Real-World Dataset</h2>
+        <div class="content">
+          <p>
+            All pours are made by an experienced latte artist. We record synchronized pitcher and cup poses in SE(3)
+            and RGB-D video from three views, with two phones above the cup.
+          </p>
+        </div>
+        <figure class="media">
+          <a href="static/images/acquisition_setup.webp">
+            <img src="static/images/acquisition_setup.webp" width="2200" height="855" loading="lazy" decoding="async"
+              alt="Left: the recording table with three RGB-D cameras and two phones on tripods. Right: the same instant of a pour seen by the three RGB-D cameras; the pitcher and the cup carry AprilTags.">
+          </a>
+          <figcaption class="caption">Three RGB-D cameras and two phones around the pouring table.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Pouring Dynamics Validation</h2>
+        <div class="content">
+          <p>
+            LatteSim predicts milk discharge directly from the measured pitcher motion, without a prescribed flow rate.
+            Across four validation pours with very different flow histories, the mean final-volume error is 3.3%.
+          </p>
+        </div>
+        <div class="duo">
+          <figure>
+            <video data-inview autoplay muted loop playsinline controls preload="metadata" width="1280" height="566"
+              poster="static/videos/pour_slow_steady.jpg" src="static/videos/pour_slow_steady.mp4"></video>
+            <figcaption class="caption">(a) Slow steady pouring &middot; final-volume error +2.5%</figcaption>
+          </figure>
+          <figure>
+            <video data-inview autoplay muted loop playsinline controls preload="metadata" width="1280" height="566"
+              poster="static/videos/pour_fast_steady.jpg" src="static/videos/pour_fast_steady.mp4"></video>
+            <figcaption class="caption">(b) Fast steady pouring &middot; final-volume error &minus;5.0%</figcaption>
+          </figure>
+          <figure>
+            <video data-inview autoplay muted loop playsinline controls preload="metadata" width="1280" height="566"
+              poster="static/videos/pour_decaying_flow.jpg" src="static/videos/pour_decaying_flow.mp4"></video>
+            <figcaption class="caption">(c) Fast pouring with decaying flow &middot; final-volume error &minus;5.5%</figcaption>
+          </figure>
+          <figure>
+            <video data-inview autoplay muted loop playsinline controls preload="metadata" width="1280" height="566"
+              poster="static/videos/pour_oscillation.jpg" src="static/videos/pour_oscillation.mp4"></video>
+            <figcaption class="caption">(d) Lateral oscillation, then rapid emptying &middot; final-volume error +0.1%</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Vortex Pair at the Landing Point</h2>
+        <div class="content">
+          <p>
+            The stream pushes the surface layer forward; the flow returning on both sides forms a counter-rotating
+            vortex pair that folds the spreading milk fronts inward, ring after ring. No recirculation is prescribed.
+          </p>
+        </div>
+        <figure class="media">
+          <video class="is-framed" data-inview autoplay muted loop playsinline preload="metadata" width="1100" height="540"
+            poster="static/videos/vortex_rings.jpg" src="static/videos/vortex_rings.mp4"
+            aria-label="Simulated liquid surface seen from above: the milk spreads from the landing point on the left and its fronts fold inward, ring after ring."></video>
+          <figcaption class="caption">Simulated surface, seen from above, in real time.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Calibration from Elementary Interactions</h2>
+        <div class="content">
+          <p>
+            All parameters are calibrated from short videos of four elementary interactions: fix-point pouring,
+            straight-line pouring, a single push and a single oscillation.
+          </p>
+        </div>
+        <figure class="media">
+          <a href="static/images/calibration.webp">
+            <img src="static/images/calibration.webp" width="1320" height="881" loading="lazy" decoding="async"
+              alt="Final frames of the four calibration sequences seen from above. Top row: observed surfaces. Bottom row: LatteSim's visible-milk maps. Columns: fix-point pouring, straight-line pouring, single push, single oscillation.">
+          </a>
+          <figcaption class="caption">Final frames of the calibration pours: real (top), LatteSim (bottom).</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Predicting Novel Pouring Actions</h2>
+        <div class="content">
+          <p>
+            With the same calibrated parameters, LatteSim predicts four novel, long-horizon pours from the measured
+            pitcher and cup motions. Each video shows the recorded cup from above (left) beside LatteSim's predicted
+            surface (right).
+          </p>
+        </div>
+        <div class="duo">
+          <figure>
+            <video data-inview autoplay muted loop playsinline controls preload="metadata" width="1100" height="540"
+              poster="static/videos/pair_solid_heart.jpg" src="static/videos/pair_solid_heart.mp4"
+              aria-label="Solid Heart: the recorded cup seen from above (left) and LatteSim's predicted surface (right)"></video>
+            <figcaption class="caption">Solid Heart</figcaption>
+          </figure>
+          <figure>
+            <video data-inview autoplay muted loop playsinline controls preload="metadata" width="1100" height="540"
+              poster="static/videos/pair_stacked_tulip.jpg" src="static/videos/pair_stacked_tulip.mp4"
+              aria-label="Stacked Tulip: the recorded cup seen from above (left) and LatteSim's predicted surface (right)"></video>
+            <figcaption class="caption">Stacked Tulip</figcaption>
+          </figure>
+          <figure>
+            <video data-inview autoplay muted loop playsinline controls preload="metadata" width="1100" height="540"
+              poster="static/videos/pair_layered_heart.jpg" src="static/videos/pair_layered_heart.mp4"
+              aria-label="Layered Heart: the recorded cup seen from above (left) and LatteSim's predicted surface (right)"></video>
+            <figcaption class="caption">Layered Heart</figcaption>
+          </figure>
+          <figure>
+            <video data-inview autoplay muted loop playsinline controls preload="metadata" width="1100" height="540"
+              poster="static/videos/pair_swan.jpg" src="static/videos/pair_swan.mp4"
+              aria-label="Swan: the recorded cup seen from above (left) and LatteSim's predicted surface (right)"></video>
+            <figcaption class="caption">Swan</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Comparison with Baselines</h2>
+        <div class="content">
+          <p>
+            Calibrated on the same elementary interactions, LatteSim reproduces the observed patterns more faithfully
+            than FluidLab [1] and &Phi;Flow [2].
+          </p>
+        </div>
+        <div class="tiles is-comparison">
+          <span></span>
+          <span class="col-head">Real</span>
+          <span class="col-head is-ours">LatteSim (Ours)</span>
+          <span class="col-head">&Phi;Flow (2D) [2]</span>
+          <span class="col-head">FluidLab (2D) [1]</span>
+          <span class="col-head">FluidLab (3D) [1]</span>
+          <span class="row-head">Solid Heart</span>
+          <img src="static/images/cmp_solid_heart_real.webp" width="300" height="300" loading="lazy" decoding="async" alt="Solid Heart: photograph of the finished cup">
+          <img src="static/images/cmp_solid_heart_lattesim.webp" width="300" height="300" loading="lazy" decoding="async" alt="Solid Heart: final pattern, LatteSim">
+          <img src="static/images/cmp_solid_heart_phiflow.webp" width="300" height="300" loading="lazy" decoding="async" alt="Solid Heart: final pattern, PhiFlow (2D)">
+          <img src="static/images/cmp_solid_heart_fluidlab2d.webp" width="300" height="300" loading="lazy" decoding="async" alt="Solid Heart: final pattern, FluidLab (2D)">
+          <img src="static/images/cmp_solid_heart_fluidlab3d.webp" width="300" height="300" loading="lazy" decoding="async" alt="Solid Heart: final pattern, FluidLab (3D)">
+          <span class="row-head">Stacked Tulip</span>
+          <img src="static/images/cmp_stacked_tulip_real.webp" width="300" height="300" loading="lazy" decoding="async" alt="Stacked Tulip: photograph of the finished cup">
+          <img src="static/images/cmp_stacked_tulip_lattesim.webp" width="300" height="300" loading="lazy" decoding="async" alt="Stacked Tulip: final pattern, LatteSim">
+          <img src="static/images/cmp_stacked_tulip_phiflow.webp" width="300" height="300" loading="lazy" decoding="async" alt="Stacked Tulip: final pattern, PhiFlow (2D)">
+          <img src="static/images/cmp_stacked_tulip_fluidlab2d.webp" width="300" height="300" loading="lazy" decoding="async" alt="Stacked Tulip: final pattern, FluidLab (2D)">
+          <img src="static/images/cmp_stacked_tulip_fluidlab3d.webp" width="300" height="300" loading="lazy" decoding="async" alt="Stacked Tulip: final pattern, FluidLab (3D)">
+          <span class="row-head">Layered Heart</span>
+          <img src="static/images/cmp_layered_heart_real.webp" width="300" height="300" loading="lazy" decoding="async" alt="Layered Heart: photograph of the finished cup">
+          <img src="static/images/cmp_layered_heart_lattesim.webp" width="300" height="300" loading="lazy" decoding="async" alt="Layered Heart: final pattern, LatteSim">
+          <img src="static/images/cmp_layered_heart_phiflow.webp" width="300" height="300" loading="lazy" decoding="async" alt="Layered Heart: final pattern, PhiFlow (2D)">
+          <img src="static/images/cmp_layered_heart_fluidlab2d.webp" width="300" height="300" loading="lazy" decoding="async" alt="Layered Heart: final pattern, FluidLab (2D)">
+          <img src="static/images/cmp_layered_heart_fluidlab3d.webp" width="300" height="300" loading="lazy" decoding="async" alt="Layered Heart: final pattern, FluidLab (3D)">
+          <span class="row-head">Swan</span>
+          <img src="static/images/cmp_swan_real.webp" width="300" height="300" loading="lazy" decoding="async" alt="Swan: photograph of the finished cup">
+          <img src="static/images/cmp_swan_lattesim.webp" width="300" height="300" loading="lazy" decoding="async" alt="Swan: final pattern, LatteSim">
+          <img src="static/images/cmp_swan_phiflow.webp" width="300" height="300" loading="lazy" decoding="async" alt="Swan: final pattern, PhiFlow (2D)">
+          <img src="static/images/cmp_swan_fluidlab2d.webp" width="300" height="300" loading="lazy" decoding="async" alt="Swan: final pattern, FluidLab (2D)">
+          <img src="static/images/cmp_swan_fluidlab3d.webp" width="300" height="300" loading="lazy" decoding="async" alt="Swan: final pattern, FluidLab (3D)">
+        </div>
+        <p class="caption">Final patterns, seen from above.</p>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="table-comparison">
+          <table aria-labelledby="table-comparison">
+            <thead>
+              <tr>
+                <th rowspan="2" scope="col">Method</th>
+                <th colspan="4" scope="colgroup" class="group">Solid Heart</th>
+                <th colspan="4" scope="colgroup" class="group">Stacked Tulip</th>
+                <th colspan="4" scope="colgroup" class="group">Layered Heart</th>
+                <th colspan="4" scope="colgroup" class="group">Swan</th>
+              </tr>
+              <tr>
+                <th scope="col" class="group-start">S&uarr;</th><th scope="col">BCD&darr;</th><th scope="col">SSIM&uarr;</th><th scope="col">PSNR&uarr;</th>
+                <th scope="col" class="group-start">S&uarr;</th><th scope="col">BCD&darr;</th><th scope="col">SSIM&uarr;</th><th scope="col">PSNR&uarr;</th>
+                <th scope="col" class="group-start">S&uarr;</th><th scope="col">BCD&darr;</th><th scope="col">SSIM&uarr;</th><th scope="col">PSNR&uarr;</th>
+                <th scope="col" class="group-start">S&uarr;</th><th scope="col">BCD&darr;</th><th scope="col">SSIM&uarr;</th><th scope="col">PSNR&uarr;</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>FluidLab (2D) [1]</td>
+                <td class="group-start">0.644</td><td>4.97</td><td>0.547</td><td>18.42</td>
+                <td class="group-start">0.560</td><td>4.54</td><td>0.398</td><td>16.25</td>
+                <td class="group-start">0.561</td><td>5.14</td><td>0.486</td><td>17.15</td>
+                <td class="group-start">0.478</td><td>4.58</td><td>0.221</td><td>15.47</td>
+              </tr>
+              <tr>
+                <td>&Phi;Flow (2D) [2]</td>
+                <td class="group-start">0.785</td><td>2.94</td><td>0.777</td><td>22.19</td>
+                <td class="group-start">0.606</td><td>3.06</td><td>0.663</td><td>18.80</td>
+                <td class="group-start">0.620</td><td>5.72</td><td>0.652</td><td>18.82</td>
+                <td class="group-start">0.635</td><td><b>2.67</b></td><td>0.609</td><td>19.31</td>
+              </tr>
+              <tr>
+                <td>FluidLab (3D) [1]</td>
+                <td class="group-start">0.595</td><td>7.77</td><td>0.386</td><td>17.02</td>
+                <td class="group-start">0.384</td><td>11.59</td><td>0.110</td><td>13.19</td>
+                <td class="group-start">0.546</td><td>7.87</td><td>0.215</td><td>16.61</td>
+                <td class="group-start">0.505</td><td>5.43</td><td>0.293</td><td>15.74</td>
+              </tr>
+              <tr class="is-ours">
+                <td><b>LatteSim (Ours)</b></td>
+                <td class="group-start"><b>0.878</b></td><td><b>2.21</b></td><td><b>0.875</b></td><td><b>23.03</b></td>
+                <td class="group-start"><b>0.750</b></td><td><b>1.78</b></td><td><b>0.763</b></td><td><b>19.71</b></td>
+                <td class="group-start"><b>0.798</b></td><td><b>3.20</b></td><td><b>0.710</b></td><td><b>22.02</b></td>
+                <td class="group-start"><b>0.748</b></td><td>3.52</td><td><b>0.679</b></td><td><b>20.59</b></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="caption" id="table-comparison">Quantitative comparison of the final patterns (Table 1 of the paper).
+          S: S-measure; BCD: boundary Chamfer distance. Best value per column in bold.</p>
+
+        <div class="refs">
+          <p>[1] Z. Xian et al., FluidLab: A Differentiable Environment for Benchmarking Complex Fluid Manipulation,
+            ICLR 2023.</p>
+          <p>[2] P. Holl and N. Thuerey, &Phi;Flow: Differentiable Simulations for PyTorch, TensorFlow and Jax, ICML
+            2024.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="bibtex">
+      <div class="container">
+        <h2 class="section-title">BibTeX</h2>
+        <!-- The paper goes on arXiv: no journal or conference. Once it has an arXiv number, add
+             eprint = {XXXX.XXXXX} and archivePrefix = {arXiv}. -->
+        <div class="bibtex">
+          <button class="copy" type="button" data-copy="bibtex-entry">Copy</button>
+          <pre><code id="bibtex-entry">@misc{wu2026lattesim,
+  title  = {A Latte of Physics: Predicting Latte Art from Novel Pouring Motions},
+  author = {Wu, Haibing and Chen, Zefeng and Wang, Guangming and Ma, Wanli and Yuan, Rundong and
+            Jing, Yixiong and Ni, Hao and Song, Rui and Wysocki, Olaf and Sheil, Brian},
+  year   = {2026}
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>The layout of this page follows the <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> project
+      page.</p>
+  </footer>
+
+</body>
+
+</html>
