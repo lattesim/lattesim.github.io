@@ -251,6 +251,7 @@ strong { color: var(--strong); font-weight: 700; }
   background: var(--stage);
 }
 .media video { aspect-ratio: 16 / 9; }
+.media video[width="1612"] { aspect-ratio: 1612 / 400; }   /* entrainment and vortex: three views + top view */
 .media video.is-framed { aspect-ratio: 1100 / 540; border-radius: 0; background: transparent; }  /* corners drawn in the clip */
 
 /* two videos per row (pouring validation, the four pours) */
@@ -262,7 +263,7 @@ strong { color: var(--strong); font-weight: 700; }
 }
 .duo figure { margin: 0; min-width: 0; }
 .duo video[width="1280"] { aspect-ratio: 1280 / 566; }
-.duo video[width="640"] { aspect-ratio: 4 / 3; }       /* entrainment and vortex, seen from above */
+
 .duo video[width="1100"] { aspect-ratio: 1100 / 540; border-radius: 0; background: transparent; }
 
 .caption {
