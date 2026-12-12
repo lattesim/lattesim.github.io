@@ -262,6 +262,7 @@ strong { color: var(--strong); font-weight: 700; }
 }
 .duo figure { margin: 0; min-width: 0; }
 .duo video[width="1280"] { aspect-ratio: 1280 / 566; }
+.duo video[width="960"] { aspect-ratio: 4 / 3; }       /* entrainment and vortex, seen from above */
 .duo video[width="1100"] { aspect-ratio: 1100 / 540; border-radius: 0; background: transparent; }
 
 .caption {
