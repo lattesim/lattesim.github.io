@@ -251,7 +251,6 @@ strong { color: var(--strong); font-weight: 700; }
   background: var(--stage);
 }
 .media video { aspect-ratio: 16 / 9; }
-.media video[width="1612"] { aspect-ratio: 1612 / 400; }   /* entrainment and vortex: three views + top view */
 .media video.is-framed { aspect-ratio: 1100 / 540; border-radius: 0; background: transparent; }  /* corners drawn in the clip */
 
 /* two videos per row (pouring validation, the four pours) */
