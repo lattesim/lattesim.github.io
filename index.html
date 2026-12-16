@@ -64,10 +64,14 @@
       <!-- LINKS. A pending entry becomes a link by turning its <span class="button is-pending">
            into <a class="button" href="..."> and deleting the <small>. -->
       <div class="publication-links">
-        <span class="button is-pending" aria-disabled="true">
+        <a class="button" href="https://arxiv.org/pdf/2612.20274" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.500V8h4.500L13 3.500zM8 12h8v1.500H8V12zm0 3.500h8V17H8v-1.500z"/></svg>
-          <span>Paper</span> <small>(coming soon)</small>
-        </span>
+          <span>Paper</span>
+        </a>
+        <a class="button" href="https://arxiv.org/abs/2612.20274" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.500C5.500 4 8.500 4 11 5.500V20c-2.500-1.500-5.500-1.500-8 0V5.500zm10 0C15.500 4 18.500 4 21 5.500V20c-2.500-1.500-5.500-1.500-8 0V5.500z"/></svg>
+          <span>arXiv</span>
+        </a>
         <a class="button" href="#video">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-2 5.500 7 4.500-7 4.500v-9z"/></svg>
           <span>Video</span>
@@ -394,15 +398,18 @@
     <section class="section" id="bibtex">
       <div class="container">
         <h2 class="section-title">BibTeX</h2>
-        <!-- The paper goes on arXiv: no journal or conference. Once it has an arXiv number, add
-             eprint = {XXXX.XXXXX} and archivePrefix = {arXiv}. -->
+        <!-- arXiv 2612.20274 (cs.CV, submitted 2026-12-12): no journal or conference. -->
         <div class="bibtex">
           <button class="copy" type="button" data-copy="bibtex-entry">Copy</button>
           <pre><code id="bibtex-entry">@misc{wu2026lattesim,
-  title  = {A Latte of Physics: Predicting Latte Art from Novel Pouring Motions},
-  author = {Wu, Haibing and Chen, Zefeng and Wang, Guangming and Ma, Wanli and Yuan, Rundong and
-            Jing, Yixiong and Ni, Hao and Song, Rui and Wysocki, Olaf and Sheil, Brian},
-  year   = {2026}
+  title         = {A Latte of Physics: Predicting Latte Art from Novel Pouring Motions},
+  author        = {Wu, Haibing and Chen, Zefeng and Wang, Guangming and Ma, Wanli and Yuan, Rundong and
+                   Jing, Yixiong and Ni, Hao and Song, Rui and Wysocki, Olaf and Sheil, Brian},
+  year          = {2026},
+  eprint        = {2612.20274},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2612.20274}
 }</code></pre>
         </div>
       </div>
